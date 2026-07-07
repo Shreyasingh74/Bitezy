@@ -6,13 +6,16 @@ import FoodItem from '../FoodItem/FoodItem'
 const FoodDisplay = ({category, search }) => {
 
     const {food_list} = useContext(StoreContext)
+    console.log("Selected category:", category);
+    console.log("Food List:", food_list);
   return (
     <div className='food-display' id='food-display'>
       <h2>Top dishes near you</h2>
       <div className="food-display-list">
         {food_list.map((item,index)=>{
+          console.log(item.name, item.category);
           if (
-            (category==="All" || category===item.category) && item.name.toLowerCase().includes((search || "").toLowerCase())
+            (category==="All" ||  category.toLowerCase() ===item.category.toLowerCase())
           ){
             return (
               <FoodItem key={index} id={item._id} name={item.name} description={item.description} price={item.price} image={item.image} />
@@ -20,6 +23,7 @@ const FoodDisplay = ({category, search }) => {
           }
              
         })}
+
       </div>
     </div>
   )
